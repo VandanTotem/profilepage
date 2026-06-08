@@ -4,17 +4,13 @@ import { useState } from "react";
 import { Key, User, ArrowRight, Sparkles, Terminal, Info } from "lucide-react";
 import { motion } from "framer-motion";
 
-interface AuthSetupProps {
-  onLogin: (token: string, userId: number) => void;
-}
-
-export function AuthSetup({ onLogin }: AuthSetupProps) {
+export function AuthSetup({ onLogin }) {
   const [tokenInput, setTokenInput] = useState("");
   const [userIdInput, setUserIdInput] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
   const [showGuide, setShowGuide] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     setError(null);
 
@@ -61,7 +57,8 @@ export function AuthSetup({ onLogin }: AuthSetupProps) {
             Velocity Profile Page
           </h1>
           <p className="text-text-secondary text-sm mt-2 max-w-sm mx-auto">
-            Connect your existing system's backend profile to load prompt efficiency, active streaks, and category analysis.
+            Connect your existing system's backend profile to load prompt
+            efficiency, active streaks, and category analysis.
           </p>
         </div>
 
@@ -74,7 +71,10 @@ export function AuthSetup({ onLogin }: AuthSetupProps) {
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* User ID Field */}
             <div className="space-y-1.5">
-              <label htmlFor="userId" className="text-xs font-semibold text-text-secondary tracking-wider uppercase">
+              <label
+                htmlFor="userId"
+                className="text-xs font-semibold text-text-secondary tracking-wider uppercase"
+              >
                 User ID
               </label>
               <div className="relative">
@@ -94,7 +94,10 @@ export function AuthSetup({ onLogin }: AuthSetupProps) {
 
             {/* Bearer Token Field */}
             <div className="space-y-1.5">
-              <label htmlFor="token" className="text-xs font-semibold text-text-secondary tracking-wider uppercase">
+              <label
+                htmlFor="token"
+                className="text-xs font-semibold text-text-secondary tracking-wider uppercase"
+              >
                 Bearer Token
               </label>
               <div className="relative">
@@ -147,17 +150,35 @@ export function AuthSetup({ onLogin }: AuthSetupProps) {
                 animate={{ opacity: 1, height: "auto" }}
                 className="mt-3 text-xs text-text-secondary space-y-2 bg-surface-base/50 rounded-xl p-3 border border-border-input"
               >
-                <p>
-                  Since you are developing/testing with Postman:
-                </p>
+                <p>Since you are developing/testing with Postman:</p>
                 <ol className="list-decimal pl-4 space-y-1">
-                  <li>Run your system's <strong>Login API request</strong> in Postman.</li>
-                  <li>Copy the numeric <code className="text-brand-teal bg-brand-teal/10 px-1 py-0.5 rounded">user_id</code> from the JSON success response.</li>
-                  <li>Copy the <code className="text-brand-teal bg-brand-teal/10 px-1 py-0.5 rounded">token</code> or Bearer access token string from the login response headers/body.</li>
+                  <li>
+                    Run your system's <strong>Login API request</strong> in
+                    Postman.
+                  </li>
+                  <li>
+                    Copy the numeric{" "}
+                    <code className="text-brand-teal bg-brand-teal/10 px-1 py-0.5 rounded">
+                      user_id
+                    </code>{" "}
+                    from the JSON success response.
+                  </li>
+                  <li>
+                    Copy the{" "}
+                    <code className="text-brand-teal bg-brand-teal/10 px-1 py-0.5 rounded">
+                      token
+                    </code>{" "}
+                    or Bearer access token string from the login response
+                    headers/body.
+                  </li>
                   <li>Paste them above to authorize local data-fetching.</li>
                 </ol>
                 <p className="text-[10px] text-text-tertiary">
-                  Tip: Credentials are saved securely to your browser's <code className="bg-white/5 px-1 py-0.5 rounded">localStorage</code> and will load automatically on your next visit.
+                  Tip: Credentials are saved securely to your browser's{" "}
+                  <code className="bg-white/5 px-1 py-0.5 rounded">
+                    localStorage
+                  </code>{" "}
+                  and will load automatically on your next visit.
                 </p>
               </motion.div>
             )}

@@ -10,13 +10,32 @@ import { DashboardProvider, useDashboardData } from "@/lib/DashboardContext";
 import { Loader2 } from "lucide-react";
 import { AuthSetup } from "@/components/auth/AuthSetup";
 
-const ReferralSection = dynamic(() => import("@/components/referral/ReferralSection").then(m => m.ReferralSection), { ssr: true });
-const TopCategoriesCard = dynamic(() => import("@/components/analytics/TopCategoriesCard").then(m => m.TopCategoriesCard), { ssr: true });
-const ActivityCalendar = dynamic(() => import("@/components/activity/ActivityCalendar").then(m => m.ActivityCalendar), { ssr: true });
+const ReferralSection = dynamic(
+  () =>
+    import("@/components/referral/ReferralSection").then(
+      (m) => m.ReferralSection,
+    ),
+  { ssr: true },
+);
+const TopCategoriesCard = dynamic(
+  () =>
+    import("@/components/analytics/TopCategoriesCard").then(
+      (m) => m.TopCategoriesCard,
+    ),
+  { ssr: true },
+);
+const ActivityCalendar = dynamic(
+  () =>
+    import("@/components/activity/ActivityCalendar").then(
+      (m) => m.ActivityCalendar,
+    ),
+  { ssr: true },
+);
 
 function DashboardContent() {
-  const { isLoading, error, isAuthenticated, login, logout } = useDashboardData();
-  const [activeTab, setActiveTab] = useState<"categories" | "streak">("categories");
+  const { isLoading, error, isAuthenticated, login, logout } =
+    useDashboardData();
+  const [activeTab, setActiveTab] = useState("categories");
 
   if (isLoading) {
     return (
@@ -34,7 +53,9 @@ function DashboardContent() {
     return (
       <div className="flex h-screen w-full flex-col gap-4 items-center justify-center bg-surface-base text-text-primary px-4 text-center">
         <div className="bg-surface-card border border-red-500/20 rounded-2xl p-6 max-w-md shadow-card">
-          <p className="text-red-400 font-semibold mb-2">Error Loading Dashboard</p>
+          <p className="text-red-400 font-semibold mb-2">
+            Error Loading Dashboard
+          </p>
           <p className="text-text-secondary text-sm mb-6">{error}</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <button
@@ -104,7 +125,11 @@ function DashboardContent() {
 
             {/* Mobile: show only active tab */}
             <div className="xl:hidden">
-              {activeTab === "categories" ? <TopCategoriesCard /> : <ActivityCalendar />}
+              {activeTab === "categories" ? (
+                <TopCategoriesCard />
+              ) : (
+                <ActivityCalendar />
+              )}
             </div>
 
             {/* Desktop: side-by-side */}

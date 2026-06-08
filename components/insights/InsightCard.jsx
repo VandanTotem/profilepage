@@ -8,11 +8,12 @@ import { useDashboardData } from "@/lib/DashboardContext";
 export function InsightCard() {
   const { data } = useDashboardData();
   const [currentIndex, setCurrentIndex] = useState(0);
-  const cardRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef(null);
 
-  const llmName = data?.most_used_llm?.llm && data.most_used_llm.llm !== "Unknown" 
-    ? data.most_used_llm.llm 
-    : "Claude";
+  const llmName =
+    data?.most_used_llm?.llm && data.most_used_llm.llm !== "Unknown"
+      ? data.most_used_llm.llm
+      : "Claude";
 
   const INSIGHTS = [
     `You use ${llmName} for coding 82% more than others.`,
@@ -31,7 +32,7 @@ export function InsightCard() {
   }, []);
 
   // Mouse-follow spotlight effect (ReactBits pattern)
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+  const handleMouseMove = useCallback((e) => {
     const card = cardRef.current;
     if (!card) return;
     const rect = card.getBoundingClientRect();
@@ -45,7 +46,11 @@ export function InsightCard() {
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
+      transition={{
+        duration: 0.5,
+        delay: 0.35,
+        ease: [0.25, 0.46, 0.45, 0.94],
+      }}
       className="px-4 sm:px-6 lg:px-8 mb-2 sm:mb-4"
     >
       <div
@@ -66,7 +71,9 @@ export function InsightCard() {
 
         {/* Content */}
         <div className="flex-1 min-w-0 relative z-10">
-          <h3 className="text-[10px] font-bold tracking-[0.15em] text-brand-teal/70 uppercase mb-2">AI Insight</h3>
+          <h3 className="text-[10px] font-bold tracking-[0.15em] text-brand-teal/70 uppercase mb-2">
+            AI Insight
+          </h3>
           {/* Fixed min-height prevents card from resizing when insight text changes length */}
           <div className="min-h-[3rem] sm:min-h-[2.5rem] relative">
             <AnimatePresence mode="wait">

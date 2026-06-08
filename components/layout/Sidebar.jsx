@@ -30,11 +30,11 @@ export function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(true);
   const [activeItem, setActiveItem] = useState("Chat History");
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [theme, setTheme] = useState("dark");
 
   // Load and apply theme on mount
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
+    const savedTheme = localStorage.getItem("theme");
     if (savedTheme) {
       setTheme(savedTheme);
       if (savedTheme === "light") {
@@ -75,16 +75,12 @@ export function Sidebar() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [mobileOpen]);
 
-  interface NavItem {
-    icon: any;
-    label: string;
-    route?: string;
-  }
-
-  const navItems: NavItem[] = [
+  const navItems = [
     { icon: Book, label: "Prompt Book" },
     { icon: Heart, label: "Collections" },
     { icon: Box, label: "Memory" },
@@ -95,21 +91,29 @@ export function Sidebar() {
     "Landing page design",
     "Diet planner",
     "Prompt improvement ideas",
-    "Expert prompt engineers"
+    "Expert prompt engineers",
   ];
 
   const sidebarContent = (isMobile = false) => (
     <>
       {/* Header */}
-      <div className={cn("p-4 flex items-center", (collapsed && !isMobile) ? "flex-col gap-4 justify-center" : "justify-between")}>
+      <div
+        className={cn(
+          "p-4 flex items-center",
+          collapsed && !isMobile
+            ? "flex-col gap-4 justify-center"
+            : "justify-between",
+        )}
+      >
         <Image
           src="/logo.jpg"
           alt="Velocity Logo"
           width={28}
           height={28}
           className="rounded-full object-cover cursor-pointer hover:opacity-80 transition-opacity"
-          onClick={() => (collapsed && !isMobile) && setCollapsed(false)}
+          onClick={() => collapsed && !isMobile && setCollapsed(false)}
         />
+
         {isMobile ? (
           <button
             onClick={() => setMobileOpen(false)}
@@ -121,10 +125,19 @@ export function Sidebar() {
         ) : (
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className={cn("text-text-secondary hover:text-text-primary transition-all duration-150", collapsed ? "mx-auto" : "ml-auto")}
+            className={cn(
+              "text-text-secondary hover:text-text-primary transition-all duration-150",
+              collapsed ? "mx-auto" : "ml-auto",
+            )}
             aria-label="Toggle sidebar"
           >
-            <PanelLeftClose size={18} className={cn("transition-transform duration-200", collapsed ? "rotate-180" : "")} />
+            <PanelLeftClose
+              size={18}
+              className={cn(
+                "transition-transform duration-200",
+                collapsed ? "rotate-180" : "",
+              )}
+            />
           </button>
         )}
       </div>
@@ -137,10 +150,15 @@ export function Sidebar() {
           rel="noopener noreferrer"
           className={cn(
             "flex items-center justify-center bg-brand-teal text-white hover:opacity-90 rounded-xl transition-all duration-150",
-            (collapsed && !isMobile) ? "w-10 h-10" : "w-full py-2.5 px-3 gap-2 text-[13px] font-medium"
+            collapsed && !isMobile
+              ? "w-10 h-10"
+              : "w-full py-2.5 px-3 gap-2 text-[13px] font-medium",
           )}
         >
-          <SquarePen size={(collapsed && !isMobile) ? 18 : 16} className="shrink-0" />
+          <SquarePen
+            size={collapsed && !isMobile ? 18 : 16}
+            className="shrink-0"
+          />
           {(!collapsed || isMobile) && <span>New Chat</span>}
         </a>
       </div>
@@ -150,13 +168,15 @@ export function Sidebar() {
         {navItems.map((item, i) => {
           const className = cn(
             "nav-item w-full text-left bg-transparent border-0 cursor-pointer",
-            activeItem === item.label ? "nav-item-active" : ""
+            activeItem === item.label ? "nav-item-active" : "",
           );
 
           const content = (
             <div className="flex items-center gap-3">
               <item.icon size={16} className="shrink-0" />
-              {(!collapsed || isMobile) && <span className="truncate">{item.label}</span>}
+              {(!collapsed || isMobile) && (
+                <span className="truncate">{item.label}</span>
+              )}
             </div>
           );
 
@@ -176,7 +196,7 @@ export function Sidebar() {
           <div
             className={cn(
               "nav-item justify-between cursor-pointer",
-              activeItem === "Chat History" ? "nav-item-active" : ""
+              activeItem === "Chat History" ? "nav-item-active" : "",
             )}
             onClick={() => {
               setActiveItem("Chat History");
@@ -185,12 +205,17 @@ export function Sidebar() {
           >
             <div className="flex items-center gap-3">
               <Archive size={16} className="text-brand-teal shrink-0" />
-              {(!collapsed || isMobile) && <span className="font-medium">Chat History</span>}
+              {(!collapsed || isMobile) && (
+                <span className="font-medium">Chat History</span>
+              )}
             </div>
             {(!collapsed || isMobile) && (
               <ChevronDown
                 size={14}
-                className={cn("transition-transform duration-200", historyOpen ? "rotate-180" : "")}
+                className={cn(
+                  "transition-transform duration-200",
+                  historyOpen ? "rotate-180" : "",
+                )}
               />
             )}
           </div>
@@ -207,7 +232,9 @@ export function Sidebar() {
                   {historyItems.map((item, i) => (
                     <div
                       key={i}
-                      onClick={() => window.open("https://thinkvelocity.in/chat/", "_blank")}
+                      onClick={() =>
+                        window.open("https://thinkvelocity.in/chat/", "_blank")
+                      }
                       className="text-[12px] text-text-secondary hover:text-text-primary cursor-pointer truncate transition-colors py-1"
                     >
                       {item}
@@ -233,7 +260,9 @@ export function Sidebar() {
           ) : (
             <Moon size={16} className="shrink-0 text-brand-teal" />
           )}
-          {(!collapsed || isMobile) && <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>}
+          {(!collapsed || isMobile) && (
+            <span>{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
+          )}
         </button>
 
         <button
@@ -243,14 +272,19 @@ export function Sidebar() {
           }}
           className={cn(
             "nav-item w-full text-left bg-transparent border-0 cursor-pointer",
-            activeItem === "Account" ? "nav-item-active" : ""
+            activeItem === "Account" ? "nav-item-active" : "",
           )}
         >
           <User size={16} className="shrink-0" />
           {(!collapsed || isMobile) && <span>Account</span>}
         </button>
         <button
-          onClick={() => window.open("https://chromewebstore.google.com/detail/ggiecgdncaiedmdnbmgjhpfniflebfpa/error?hl=en-GB", "_blank")}
+          onClick={() =>
+            window.open(
+              "https://chromewebstore.google.com/detail/ggiecgdncaiedmdnbmgjhpfniflebfpa/error?hl=en-GB",
+              "_blank",
+            )
+          }
           className="nav-item w-full text-left bg-transparent border-0 cursor-pointer"
         >
           <Download size={16} className="shrink-0" />

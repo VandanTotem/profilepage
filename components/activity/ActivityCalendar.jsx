@@ -1,32 +1,16 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAnimatedCounter } from "@/lib/useAnimatedCounter";
-import { ChatGPTIcon, ClaudeIcon, GeminiIcon, GrokIcon, LlamaIcon } from "@/components/icons/AIIcons";
-import { useDashboardData, DashboardStreakDay } from "@/lib/DashboardContext";
-
-// ── Types ──
-interface ModelUsage {
-  model: string;
-  color: string;
-  icon: React.ComponentType<{ className?: string; size?: number; style?: React.CSSProperties }>;
-  count: number;
-}
-
-interface DayData {
-  date: Date;
-  models: ModelUsage[];
-  total: number;
-  dominantModel: ModelUsage | null;
-}
-
-interface ActivityData {
-  currentStreak: number;
-  longestStreak: number;
-  totalThisMonth: number;
-  days: DayData[];
-}
+import {
+  ChatGPTIcon,
+  ClaudeIcon,
+  GeminiIcon,
+  GrokIcon,
+  LlamaIcon,
+} from "@/components/icons/AIIcons";
+import { useDashboardData } from "@/lib/DashboardContext";
 
 // ── Model definitions ──
 const MODEL_DEFS = [
@@ -38,7 +22,7 @@ const MODEL_DEFS = [
 ];
 
 // ── Helper to get model from platform name ──
-function mapPlatformToModelDef(platform: string) {
+function mapPlatformToModelDef(platform) {
   const norm = platform.toLowerCase();
   if (norm.includes("gpt")) return MODEL_DEFS[0]; // ChatGPT
   if (norm.includes("claude")) return MODEL_DEFS[1]; // Claude
@@ -46,11 +30,15 @@ function mapPlatformToModelDef(platform: string) {
   if (norm.includes("grok")) return MODEL_DEFS[3]; // Grok
   if (norm.includes("llama")) return MODEL_DEFS[4]; // Llama
   // If "extension", map it to a generic or default icon
-  return { model: platform, color: "var(--color-brand-teal)", icon: ChatGPTIcon };
+  return {
+    model: platform,
+    color: "var(--color-brand-teal)",
+    icon: ChatGPTIcon,
+  };
 }
 
 // ── Day cell sub-component ──
-function DayCell({ day, index }: { day: DayData; index: number }) {
+function DayCell({ day, index }) {
   const [showTooltip, setShowTooltip] = useState(false);
   const isEmpty = day.models.length === 0;
   const dominant = day.dominantModel;
@@ -59,19 +47,27 @@ function DayCell({ day, index }: { day: DayData; index: number }) {
 
   const colIndex = index % 7;
   // Determine tooltip alignment based on column index to prevent going off-screen
-  const tooltipAlignClass = 
-    colIndex === 0 ? "left-0 -translate-x-4 sm:-translate-x-2" : // Sunday
-    colIndex === 1 ? "left-0 -translate-x-2" : // Monday
-    colIndex === 5 ? "right-0 translate-x-2 left-auto" : // Friday
-    colIndex === 6 ? "right-0 translate-x-4 sm:translate-x-2 left-auto" : // Saturday
-    "left-1/2 -translate-x-1/2"; // Center for others
+  const tooltipAlignClass =
+    colIndex === 0
+      ? "left-0 -translate-x-4 sm:-translate-x-2" // Sunday
+      : colIndex === 1
+        ? "left-0 -translate-x-2" // Monday
+        : colIndex === 5
+          ? "right-0 translate-x-2 left-auto" // Friday
+          : colIndex === 6
+            ? "right-0 translate-x-4 sm:translate-x-2 left-auto" // Saturday
+            : "left-1/2 -translate-x-1/2"; // Center for others
 
-  const arrowAlignClass = 
-    colIndex === 0 ? "left-[18px] sm:left-[20px] -translate-x-0" :
-    colIndex === 1 ? "left-[18px] sm:left-[20px] -translate-x-0" :
-    colIndex === 5 ? "right-[18px] sm:right-[20px] left-auto translate-x-0" :
-    colIndex === 6 ? "right-[18px] sm:right-[20px] left-auto translate-x-0" :
-    "left-1/2 -translate-x-1/2";
+  const arrowAlignClass =
+    colIndex === 0
+      ? "left-[18px] sm:left-[20px] -translate-x-0"
+      : colIndex === 1
+        ? "left-[18px] sm:left-[20px] -translate-x-0"
+        : colIndex === 5
+          ? "right-[18px] sm:right-[20px] left-auto translate-x-0"
+          : colIndex === 6
+            ? "right-[18px] sm:right-[20px] left-auto translate-x-0"
+            : "left-1/2 -translate-x-1/2";
 
   return (
     <div className="relative group">
@@ -82,8 +78,14 @@ function DayCell({ day, index }: { day: DayData; index: number }) {
             : "bg-surface-elevated border hover:-translate-y-0.5"
         }`}
         style={{
-          borderColor: dominant && showTooltip ? dominant.color : "var(--color-brand-teal)",
-          boxShadow: dominant && showTooltip ? `0 4px 12px ${dominant.color}25` : undefined
+          borderColor:
+            dominant && showTooltip
+              ? dominant.color
+              : "var(--color-brand-teal)",
+          boxShadow:
+            dominant && showTooltip
+              ? `0 4px 12px ${dominant.color}25`
+              : undefined,
         }}
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -94,23 +96,25 @@ function DayCell({ day, index }: { day: DayData; index: number }) {
       >
         {/* Soft branded glow inside the cell */}
         {dominant && (
-          <div 
+          <div
             className="absolute inset-0 transition-opacity duration-300 pointer-events-none"
             style={{
               background: `radial-gradient(120% 120% at 50% 50%, ${dominant.color} 0%, transparent 80%)`,
-              opacity: showTooltip ? Math.min(glowOpacity + 0.2, 0.8) : glowOpacity
+              opacity: showTooltip
+                ? Math.min(glowOpacity + 0.2, 0.8)
+                : glowOpacity,
             }}
           />
         )}
 
         {/* Dominant Model Icon */}
         {dominant && DominantIcon && (
-          <div 
+          <div
             className="relative z-10 transition-transform duration-300"
             style={{
               color: dominant.color,
               filter: `drop-shadow(0 0 6px ${dominant.color}60)`,
-              transform: showTooltip ? "scale(1.1)" : "scale(1)"
+              transform: showTooltip ? "scale(1.1)" : "scale(1)",
             }}
           >
             <DominantIcon size={20} />
@@ -129,7 +133,11 @@ function DayCell({ day, index }: { day: DayData; index: number }) {
             className={`absolute bottom-full mb-2 bg-surface-card border border-border-subtle rounded-xl shadow-card-hover p-4 z-50 pointer-events-none min-w-[200px] ${tooltipAlignClass}`}
           >
             <p className="text-[13px] font-medium text-text-secondary mb-3">
-              {day.date.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+              {day.date.toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
             </p>
             {isEmpty ? (
               <p className="text-[13px] text-text-tertiary">No activity</p>
@@ -139,24 +147,37 @@ function DayCell({ day, index }: { day: DayData; index: number }) {
                   {day.models.slice(0, 4).map((m, i) => {
                     const Icon = m.icon;
                     return (
-                      <div key={i} className="flex items-center justify-between gap-6">
+                      <div
+                        key={i}
+                        className="flex items-center justify-between gap-6"
+                      >
                         <div className="flex items-center gap-2.5">
                           <Icon size={14} style={{ color: m.color }} />
-                          <span className="text-[13px] font-medium text-text-primary">{m.model}</span>
+                          <span className="text-[13px] font-medium text-text-primary">
+                            {m.model}
+                          </span>
                         </div>
-                        <span className="text-[13px] text-text-secondary tabular-nums whitespace-nowrap">{m.count} prompts</span>
+                        <span className="text-[13px] text-text-secondary tabular-nums whitespace-nowrap">
+                          {m.count} prompts
+                        </span>
                       </div>
                     );
                   })}
                 </div>
                 <div className="border-t border-border-subtle mt-4 pt-3 flex items-center justify-between">
-                  <span className="text-[13px] font-medium text-text-secondary">Total:</span>
-                  <span className="text-[13px] font-semibold text-text-primary tabular-nums">{day.total} prompts</span>
+                  <span className="text-[13px] font-medium text-text-secondary">
+                    Total:
+                  </span>
+                  <span className="text-[13px] font-semibold text-text-primary tabular-nums">
+                    {day.total} prompts
+                  </span>
                 </div>
               </>
             )}
             {/* Arrow */}
-            <div className={`absolute top-full w-3 h-3 bg-surface-card border-r border-b border-border-subtle transform rotate-45 -mt-1.5 ${arrowAlignClass}`} />
+            <div
+              className={`absolute top-full w-3 h-3 bg-surface-card border-r border-b border-border-subtle transform rotate-45 -mt-1.5 ${arrowAlignClass}`}
+            />
           </motion.div>
         )}
       </AnimatePresence>
@@ -171,27 +192,32 @@ export function ActivityCalendar() {
   // Derive activityData from the DashboardContext streak
   const activityData = useMemo(() => {
     if (!data) return null;
-    
     // Sort days from oldest to newest based on API dates
-    const apiDays = [...data.streak.days].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-    
+    const apiDays = [...data.streak.days].sort(
+      (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime(),
+    );
     // Convert to DayData array
-    const convertedDays: DayData[] = apiDays.map((d: DashboardStreakDay) => {
+    const convertedDays = apiDays.map((d) => {
       // Map the platforms array
-      const mappedModels: ModelUsage[] = d.platforms.map(p => {
-        const def = mapPlatformToModelDef(p.platform);
-        return {
-          model: def.model,
-          color: def.color,
-          icon: def.icon,
-          count: p.prompt_count
-        };
-      }).sort((a, b) => b.count - a.count); // sort descending
+      const mappedModels = d.platforms
+        .map((p) => {
+          const def = mapPlatformToModelDef(p.platform);
+          return {
+            model: def.model,
+            color: def.color,
+            icon: def.icon,
+            count: p.prompt_count,
+          };
+        })
+        .sort((a, b) => b.count - a.count); // sort descending
 
       let dominantModel = null;
       if (mappedModels.length > 0) {
         if (d.top_platform) {
-          dominantModel = mappedModels.find(m => m.model.toLowerCase() === d.top_platform?.toLowerCase()) || mappedModels[0];
+          dominantModel =
+            mappedModels.find(
+              (m) => m.model.toLowerCase() === d.top_platform?.toLowerCase(),
+            ) || mappedModels[0];
         } else {
           dominantModel = mappedModels[0];
         }
@@ -201,7 +227,7 @@ export function ActivityCalendar() {
         date: new Date(d.date),
         total: d.prompt_count,
         models: mappedModels,
-        dominantModel
+        dominantModel,
       };
     });
 
@@ -209,18 +235,24 @@ export function ActivityCalendar() {
       currentStreak: data.streak.current_streak,
       longestStreak: data.streak.longest_streak,
       totalThisMonth: data.streak.prompts_in_window,
-      days: convertedDays
+      days: convertedDays,
     };
   }, [data]);
 
-  const { value: streakValue, ref: streakRef } = useAnimatedCounter(activityData?.currentStreak ?? 0, 800);
-  const { value: totalValue, ref: totalRef } = useAnimatedCounter(activityData?.totalThisMonth ?? 0, 1200);
+  const { value: streakValue, ref: streakRef } = useAnimatedCounter(
+    activityData?.currentStreak ?? 0,
+    800,
+  );
+  const { value: totalValue, ref: totalRef } = useAnimatedCounter(
+    activityData?.totalThisMonth ?? 0,
+    1200,
+  );
 
   // Organize days into a calendar grid (7 cols = Sun-Sat)
   const calendarGrid = useMemo(() => {
     if (!activityData) return [];
-    const grid: (DayData | null)[][] = [];
-    let currentRow: (DayData | null)[] = [];
+    const grid = [];
+    let currentRow = [];
 
     // Pad the first row
     const firstDayOfWeek = activityData.days[0]?.date.getDay() ?? 0;
@@ -249,11 +281,12 @@ export function ActivityCalendar() {
     if (!activityData || activityData.days.length === 0) return "";
     const firstDate = activityData.days[0].date;
     const lastDate = activityData.days[activityData.days.length - 1].date;
-    
-    const formatOptions: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" };
+    const formatOptions = { month: "short", day: "numeric" };
     const firstStr = firstDate.toLocaleDateString("en-US", formatOptions);
-    const lastStr = lastDate.toLocaleDateString("en-US", { ...formatOptions, year: "numeric" });
-    
+    const lastStr = lastDate.toLocaleDateString("en-US", {
+      ...formatOptions,
+      year: "numeric",
+    });
     return `${firstStr} - ${lastStr}`;
   }, [activityData]);
 
@@ -270,7 +303,10 @@ export function ActivityCalendar() {
       <div className="flex flex-wrap justify-between items-end gap-2 mb-5 sm:mb-6">
         <div>
           <h2 className="text-[18px] sm:text-[22px] font-bold text-text-primary leading-none">
-            <span ref={streakRef} className="tabular-nums">{streakValue}</span> day streak
+            <span ref={streakRef} className="tabular-nums">
+              {streakValue}
+            </span>{" "}
+            day streak
           </h2>
           <p className="text-[11px] text-text-tertiary mt-1 uppercase tracking-wider font-medium">
             Longest: {activityData.longestStreak} days
@@ -280,19 +316,32 @@ export function ActivityCalendar() {
           <p className="text-[11px] font-bold tracking-[0.1em] text-text-tertiary uppercase">
             LAST 30 DAYS
           </p>
-          <span ref={totalRef} className="text-lg font-bold text-brand-teal tabular-nums block">{totalValue} <span className="text-[12px] font-normal text-text-secondary">prompts</span></span>
+          <span
+            ref={totalRef}
+            className="text-lg font-bold text-brand-teal tabular-nums block"
+          >
+            {totalValue}{" "}
+            <span className="text-[12px] font-normal text-text-secondary">
+              prompts
+            </span>
+          </span>
         </div>
       </div>
 
       {/* Date range header */}
       <div className="flex items-center justify-center text-[12px] font-medium text-text-secondary mb-4 px-1 border-b border-border-subtle/30 pb-2">
-        <span className="text-text-primary font-semibold">Activity: {dateRangeLabel}</span>
+        <span className="text-text-primary font-semibold">
+          Activity: {dateRangeLabel}
+        </span>
       </div>
 
       {/* Day labels */}
       <div className="grid grid-cols-7 gap-1.5 sm:gap-2 mb-1.5 px-0.5">
         {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-          <div key={d} className="text-center text-[10px] text-text-tertiary font-medium py-1">
+          <div
+            key={d}
+            className="text-center text-[10px] text-text-tertiary font-medium py-1"
+          >
             {d}
           </div>
         ))}

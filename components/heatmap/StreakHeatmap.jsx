@@ -5,21 +5,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-// TODO: Replace with your actual types
-interface StreakData {
-  currentStreak: number;
-  longestStreak: number;
-  months: string[];
-}
-
-const DUMMY_STREAK: StreakData = {
+const DUMMY_STREAK = {
   currentStreak: 0,
   longestStreak: 7,
-  months: ["Feb", "Mar", "Apr", "May"]
+  months: ["Feb", "Mar", "Apr", "May"],
 };
 
 export function StreakHeatmap() {
-  const [data, setData] = useState<StreakData | null>(DUMMY_STREAK);
+  const [data, setData] = useState(DUMMY_STREAK);
 
   useEffect(() => {
     // TODO: Replace with your actual API endpoint
@@ -49,7 +42,7 @@ export function StreakHeatmap() {
   ];
 
   // Dummy prompts count corresponding to color intensity
-  const getPromptsText = (intensity: number) => {
+  const getPromptsText = (intensity) => {
     switch (intensity) {
       case 0:
         return "0 prompts";
@@ -67,7 +60,7 @@ export function StreakHeatmap() {
   };
 
   // Specific heatmap pattern mimicking the screenshot
-  const getCellIntensity = (col: number, row: number) => {
+  const getCellIntensity = (col, row) => {
     // Keep other months (Feb, Mar, Apr) blank (intensity 0)
     // May represents the rightmost section of the grid (columns 13 to 17)
     if (col < 13) return 0;
@@ -90,7 +83,10 @@ export function StreakHeatmap() {
       {/* Header */}
       <div className="flex flex-wrap justify-between items-end gap-2 mb-5 sm:mb-6">
         <h2 className="text-[18px] sm:text-[22px] font-bold text-text-primary leading-none">
-          {data?.currentStreak || 0} day streak <span className="text-sm font-normal text-text-secondary ml-1">in May</span>
+          {data?.currentStreak || 0} day streak{" "}
+          <span className="text-sm font-normal text-text-secondary ml-1">
+            in May
+          </span>
         </h2>
         <span className="text-[10px] sm:text-[11px] font-bold tracking-widest text-text-secondary uppercase">
           LONGEST STREAK | {data?.longestStreak || 0} DAYS
@@ -99,7 +95,10 @@ export function StreakHeatmap() {
 
       {/* Month nav */}
       <div className="flex items-center gap-4 text-[11px] font-medium text-text-secondary mb-2 px-1">
-        <ChevronLeft size={16} className="cursor-pointer hover:text-text-primary shrink-0" />
+        <ChevronLeft
+          size={16}
+          className="cursor-pointer hover:text-text-primary shrink-0"
+        />
         <div className="flex-1 flex justify-between items-center">
           {(data?.months || ["Feb", "Mar", "Apr", "May"]).map((month) => {
             const isMay = month === "May";
@@ -110,7 +109,7 @@ export function StreakHeatmap() {
                   "transition-all duration-150 px-2 py-0.5 rounded-md cursor-pointer",
                   isMay
                     ? "text-brand-teal font-bold bg-brand-teal-dark/30 border border-brand-teal/20"
-                    : "hover:text-text-primary text-text-secondary"
+                    : "hover:text-text-primary text-text-secondary",
                 )}
               >
                 {month}
@@ -118,7 +117,10 @@ export function StreakHeatmap() {
             );
           })}
         </div>
-        <ChevronRight size={16} className="cursor-pointer hover:text-text-primary shrink-0" />
+        <ChevronRight
+          size={16}
+          className="cursor-pointer hover:text-text-primary shrink-0"
+        />
       </div>
 
       {/* Heatmap grid — scrollable on small screens */}
@@ -148,8 +150,11 @@ export function StreakHeatmap() {
                       style={{ backgroundColor: intensityColors[intensity] }}
                       initial={{ opacity: 0, scale: 0.8 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.4 + (colIndex + rowIndex) * 0.008 }}
+                      transition={{
+                        delay: 0.4 + (colIndex + rowIndex) * 0.008,
+                      }}
                     />
+
                     {/* Tooltip bubble */}
                     <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 bg-surface-sidebar text-text-primary text-[10px] font-semibold px-2 py-0.5 rounded border border-border-subtle opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-30 shadow-card">
                       {getPromptsText(intensity)}
@@ -165,14 +170,28 @@ export function StreakHeatmap() {
       {/* Legend */}
       <div className="flex items-center gap-1.5 mt-4 sm:mt-6 text-[11px] text-text-secondary">
         <span className="mr-1">More</span>
-        <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-heat-4)" }} />
-        <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-heat-3)" }} />
-        <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-heat-2)" }} />
-        <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-heat-1)" }} />
-        <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm" style={{ backgroundColor: "var(--color-heat-0)" }} />
+        <div
+          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm"
+          style={{ backgroundColor: "var(--color-heat-4)" }}
+        />
+        <div
+          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm"
+          style={{ backgroundColor: "var(--color-heat-3)" }}
+        />
+        <div
+          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm"
+          style={{ backgroundColor: "var(--color-heat-2)" }}
+        />
+        <div
+          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm"
+          style={{ backgroundColor: "var(--color-heat-1)" }}
+        />
+        <div
+          className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-sm"
+          style={{ backgroundColor: "var(--color-heat-0)" }}
+        />
         <span className="ml-1">Less</span>
       </div>
     </motion.div>
   );
 }
-

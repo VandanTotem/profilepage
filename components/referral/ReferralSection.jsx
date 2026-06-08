@@ -2,30 +2,21 @@
 
 import { useState, useEffect } from "react";
 import { Zap, Check, Copy } from "lucide-react";
-import { motion, Variants, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
-// TODO: Replace with your actual types
-interface ReferralData {
-  title: string;
-  description: string;
-  rewardPerReferral: number;
-  referralUrl: string;
-  earnedPrompts: number;
-  progressPercentage: number;
-}
-
-const DUMMY_REFERRAL: ReferralData = {
+const DUMMY_REFERRAL = {
   title: "Invite friends, earn free prompts",
-  description: "Share your link. Every friend who signs up adds 5 free prompts to your account.",
+  description:
+    "Share your link. Every friend who signs up adds 5 free prompts to your account.",
   rewardPerReferral: 5,
   referralUrl: "https://thinkvelocity./ref/vandan-.....",
   earnedPrompts: 10,
-  progressPercentage: 30
+  progressPercentage: 30,
 };
 
 export function ReferralSection() {
   const [copied, setCopied] = useState(false);
-  const [data, setData] = useState<ReferralData | null>(DUMMY_REFERRAL);
+  const [data, setData] = useState(DUMMY_REFERRAL);
 
   useEffect(() => {
     // TODO: Replace with your actual API endpoint
@@ -49,17 +40,21 @@ export function ReferralSection() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const containerVariants: Variants = {
+  const containerVariants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
-      transition: { staggerChildren: 0.08 }
-    }
+      transition: { staggerChildren: 0.08 },
+    },
   };
 
-  const itemVariants: Variants = {
+  const itemVariants = {
     hidden: { opacity: 0, y: 16 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
+    },
   };
 
   return (
@@ -89,6 +84,7 @@ export function ReferralSection() {
               value={data?.referralUrl || ""}
               className="w-full bg-surface-input border border-border-input rounded-full py-2 pl-3 pr-24 text-[12px] text-brand-teal focus:outline-none focus:border-brand-teal/40 transition-colors truncate"
             />
+
             <button
               onClick={handleCopy}
               className="absolute right-1 top-1 bottom-1 px-3 bg-surface-card hover:bg-surface-card-hover rounded-full text-[12px] font-medium text-text-primary transition-all duration-200 flex items-center justify-center gap-1.5 border border-border-subtle whitespace-nowrap active:scale-[0.97]"
@@ -146,13 +142,17 @@ export function ReferralSection() {
             <Zap className="text-brand-yellow fill-brand-yellow/20" size={18} />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[13px] font-semibold text-text-primary">Running low on prompts</p>
+            <p className="text-[13px] font-semibold text-text-primary">
+              Running low on prompts
+            </p>
             <a
               href="#"
               className="shimmer-text text-[12px] font-semibold text-brand-yellow inline-flex items-center gap-1 group"
             >
               Upgrade to Pro
-              <span className="transform transition-transform group-hover:translate-x-0.5">→</span>
+              <span className="transform transition-transform group-hover:translate-x-0.5">
+                →
+              </span>
             </a>
           </div>
         </div>
@@ -175,7 +175,8 @@ export function ReferralSection() {
                 {data?.title || "Invite friends, earn free prompts"}
               </h2>
               <p className="text-[13px] text-text-secondary leading-relaxed">
-                {data?.description || "Share your link. Every friend who signs up adds 5 free prompts to your account."}
+                {data?.description ||
+                  "Share your link. Every friend who signs up adds 5 free prompts to your account."}
               </p>
             </div>
             <span className="self-start shrink-0 px-3 py-1.5 bg-brand-teal-dark/40 text-brand-teal text-[11px] font-medium rounded-full border border-brand-teal/10 whitespace-nowrap">
@@ -192,6 +193,7 @@ export function ReferralSection() {
                 value={data?.referralUrl || ""}
                 className="w-full bg-surface-input border border-border-input rounded-full py-2.5 pl-4 pr-28 text-[13px] text-brand-teal focus:outline-none focus:border-brand-teal/40 transition-colors truncate"
               />
+
               <button
                 onClick={handleCopy}
                 className="absolute right-1 top-1 bottom-1 px-4 bg-surface-card hover:bg-surface-card-hover rounded-full text-[13px] font-medium text-text-primary transition-all duration-200 flex items-center justify-center gap-2 border border-border-subtle whitespace-nowrap active:scale-[0.97]"
@@ -253,19 +255,27 @@ export function ReferralSection() {
 
           <div className="flex gap-4">
             <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 bg-brand-yellow/10 rounded-xl flex items-center justify-center border border-brand-yellow/15 relative z-10 shadow-glow-yellow">
-              <Zap className="text-brand-yellow fill-brand-yellow/20" size={22} />
+              <Zap
+                className="text-brand-yellow fill-brand-yellow/20"
+                size={22}
+              />
             </div>
             <div className="flex flex-col z-10 min-w-0">
-              <h2 className="text-[15px] sm:text-[16px] font-semibold text-text-primary mb-2">Running low on prompts</h2>
+              <h2 className="text-[15px] sm:text-[16px] font-semibold text-text-primary mb-2">
+                Running low on prompts
+              </h2>
               <p className="text-[13px] text-text-secondary leading-relaxed mb-4">
-                Power users go Pro to avoid waiting and access priority AI compute.
+                Power users go Pro to avoid waiting and access priority AI
+                compute.
               </p>
               <a
                 href="#"
                 className="shimmer-text text-[14px] font-semibold text-brand-yellow transition-colors inline-flex items-center gap-1.5 w-fit group"
               >
                 Upgrade to Pro
-                <span className="transform transition-transform group-hover:translate-x-1">→</span>
+                <span className="transform transition-transform group-hover:translate-x-1">
+                  →
+                </span>
               </a>
             </div>
           </div>

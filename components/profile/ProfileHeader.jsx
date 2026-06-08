@@ -39,7 +39,9 @@ export function ProfileHeader() {
       {/* Right: actions */}
       <div className="flex items-center gap-3 sm:gap-6 shrink-0">
         <button
-          onClick={() => window.open("https://thinkvelocity.in/contact-us/", "_blank")}
+          onClick={() =>
+            window.open("https://thinkvelocity.in/contact-us/", "_blank")
+          }
           className="flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors min-h-[44px] px-1 cursor-pointer"
           aria-label="Give feedback"
         >
