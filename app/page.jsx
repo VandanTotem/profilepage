@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sidebar } from "@/components/layout/Sidebar";
+
 import { ProfileHeader } from "@/components/profile/ProfileHeader";
 import { StatCards } from "@/components/stats/StatCards";
 import { InsightCard } from "@/components/insights/InsightCard";
@@ -78,10 +78,8 @@ function DashboardContent() {
 
   return (
     <div className="flex h-screen bg-surface-base text-text-primary overflow-hidden">
-      <Sidebar />
-
       {/* Main content */}
-      <main className="flex-1 md:ml-[64px] lg:ml-[180px] h-full overflow-y-auto overflow-x-hidden">
+      <main className="flex-1 h-full overflow-y-auto overflow-x-hidden">
         <div className="max-w-screen-2xl mx-auto pb-8 sm:pb-12">
           <ProfileHeader />
 
